@@ -13,8 +13,7 @@ class SpacyNER:
         docs_list = self.spacy_model.pipe(passage_list,batch_size=batch_size)
         passage_hash_id_to_entities = {}
         sentence_to_entities = defaultdict(list)
-        for idx,doc in enumerate(docs_list):
-            passage_hash_id = list(hash_id_to_passage.keys())[idx]
+        for passage_hash_id, doc in zip(hash_id_to_passage, docs_list):
             single_passage_hash_id_to_entities,single_sentence_to_entities = self.extract_entities_sentences(doc,passage_hash_id)
             passage_hash_id_to_entities.update(single_passage_hash_id_to_entities)
             for sent, ents in single_sentence_to_entities.items():
